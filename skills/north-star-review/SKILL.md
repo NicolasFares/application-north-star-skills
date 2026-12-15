@@ -19,8 +19,8 @@ trial. **Read-only** — report findings, edit nothing.
    `../north-star-audit/references/backend-rubric.md` and/or `frontend-rubric.md`. If not
    installed alongside, read them from
    `https://raw.githubusercontent.com/NicolasFares/application-north-star-skills/main/skills/north-star-audit/references/`.
-3. **Find the repo's mapping and divergence ledger** (adoption ADR or CLAUDE.md/AGENTS.md
-   north-star section). A departure the ledger records is a decision — don't flag it.
+3. **Find the repo's mapping and divergence ledger** (`docs/architecture/north-star.md`; in an
+   older repo, an adoption ADR or a CLAUDE.md/AGENTS.md north-star section). A departure the ledger records is a decision — don't flag it.
 4. **Review only what changed**, but follow each change to the boundary it crosses: a new
    endpoint is reviewed with its schema/use case/error path; a new component with its data
    access and state home. Pre-existing violations adjacent to the diff go in a separate

@@ -11,15 +11,16 @@ metadata:
 
 The full spec is `references/python-backend-north-star.md` (rules **R1–R14** — cite IDs in
 review, don't paraphrase). It is a goal document: repos are measured against it and diverge
-deliberately, with each divergence written down in an adoption ADR's divergence ledger.
+deliberately, with each divergence written down in the repo's divergence ledger.
 
 ## Map this to the repo first
 
 The spec uses stand-ins: root package `myapp`, contexts `ordering`/`billing`/`identity`.
-Before applying it, find the repo's mapping — an adoption ADR or a "north star" section in
-CLAUDE.md/AGENTS.md naming the real root package, bounded contexts, gate commands, and the
-ledger's location. If none exists, infer the root package from `pyproject.toml`, say you did,
-and suggest creating the mapping (the `north-star-diverge` skill has the ADR template).
+Before applying it, find the repo's mapping in
+`docs/architecture/north-star.md` (in an older repo: an adoption ADR or a "north star" section
+in CLAUDE.md/AGENTS.md), naming the real root package, bounded contexts, gate commands and the
+divergence ledger. If none exists, infer the root package from `pyproject.toml`, say you did,
+and suggest creating the mapping (the `north-star-diverge` skill has the page and ADR templates).
 **Check the ledger before "fixing" something that looks off** — a recorded divergence is a
 decision, not drift. If you diverge anew, append to the ledger with the rule ID.
 
@@ -93,4 +94,4 @@ missing — fix the design, not the test.
 - [ ] New port has a fake beside the real adapter, and application tests use it
 - [ ] Touched tables? Migration in the same commit
 - [ ] Nothing crossed a splitting threshold without being split
-- [ ] Divergence from a rule? Recorded in the adoption ADR's ledger with its rule ID
+- [ ] Divergence from a rule? Recorded in the ledger (`docs/architecture/north-star.md`) with its rule ID

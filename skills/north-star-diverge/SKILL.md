@@ -1,6 +1,6 @@
 ---
 name: north-star-diverge
-description: "Record a deliberate divergence from a north-star rule (backend R1-R14, frontend R1-R17) in the repo's adoption ADR divergence ledger; creates the ADR from a template if it doesn't exist. Use when a change knowingly breaks a spec rule, or when asked to record/document an architecture divergence."
+description: "Record a deliberate divergence from a north-star rule (backend R1-R14, frontend R1-R17) in the repo's divergence ledger (docs/architecture/north-star.md); creates the page, and the adoption ADR, from templates if they don't exist. Use when a change knowingly breaks a spec rule, or when asked to record/document an architecture divergence."
 license: Apache-2.0
 disable-model-invocation: true
 metadata:
@@ -12,9 +12,14 @@ metadata:
 Write the divergence down — the ledger entry is the alternative to a lint exemption, and the
 lint config stays clean.
 
-1. **Find the ledger**: the adoption ADR (`docs/adr/*north-star*` or wherever the repo's
-   mapping points). If none exists, create one from this skill's
-   `references/adoption-adr.md`, filling the mapping section from the repo, and say you did.
+1. **Find the ledger**: `docs/architecture/north-star.md`.
+   - Not there, but an older adoption ADR (`docs/adr/*north-star*`) holds the mapping and
+     ledger: create the page from `references/north-star-page.md`, copy the mapping and
+     ledger into it, and say you did. Leave the accepted ADR unedited; the page is now the
+     source, and its header names the ADR.
+   - Neither exists: create the page from `references/north-star-page.md`, filling the
+     mapping from the repo, and the adoption ADR from `references/adoption-adr.md`; say you
+     did.
 2. **Ask/derive the three parts** — refuse to write a vague entry:
    - the **rule ID** diverged from;
    - **why the departure is right for this repo** (one honest paragraph, not "for now");

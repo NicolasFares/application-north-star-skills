@@ -11,14 +11,15 @@ metadata:
 
 The full spec is `references/nextjs-frontend-north-star.md` (rules **R1–R17** — cite IDs in
 review, don't paraphrase). It is a goal document: apps are measured against it and diverge
-deliberately, with each divergence written down in an adoption ADR's divergence ledger.
+deliberately, with each divergence written down in the repo's divergence ledger.
 
 ## Map this to the repo first
 
 The spec uses stand-in features (`catalog`, `checkout`, `account`). Before applying it, find
-the repo's mapping — an adoption ADR or a "north star" section in CLAUDE.md/AGENTS.md naming
-the app path, its features, gate commands, and the ledger's location. If none exists, say so
-and suggest creating the mapping (the `north-star-diverge` skill has the ADR template).
+the repo's mapping in `docs/architecture/north-star.md` (in an older repo: an adoption ADR or a
+"north star" section in CLAUDE.md/AGENTS.md), naming the app path, its features, gate commands
+and the divergence ledger. If none exists, say so
+and suggest creating the mapping (the `north-star-diverge` skill has the page and ADR templates).
 **Check the ledger before "fixing" something that looks off** — a recorded divergence is a
 decision, not drift. If you diverge anew, append to the ledger with the rule ID.
 
@@ -102,4 +103,4 @@ import direction instead.**
 - [ ] No second library for a job that already has one (R17)
 - [ ] Nothing crossed a §5 splitting threshold unsplit
 - [ ] Both CI budgets green (`'use client'` share, route JS) (R16)
-- [ ] Divergence from a rule? Recorded in the adoption ADR's ledger with its rule ID
+- [ ] Divergence from a rule? Recorded in the ledger (`docs/architecture/north-star.md`) with its rule ID

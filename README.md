@@ -30,7 +30,7 @@ frontmatter, so they're portable anywhere skills run.
 | [`frontend-north-star`](skills/frontend-north-star/SKILL.md) | guardrail (auto-triggers) | Applies R1–R17 before writing/reviewing frontend code |
 | [`north-star-audit`](skills/north-star-audit/SKILL.md) | on demand (user or agent), read-only | Whole-repo conformance report: findings by rule ID + severity, plus a draft divergence ledger separating drift from deliberate-looking departures |
 | [`north-star-review`](skills/north-star-review/SKILL.md) | on demand (user or agent), read-only | The same rubrics, diff-scoped: review a branch/PR against the rules |
-| [`north-star-diverge`](skills/north-star-diverge/SKILL.md) | manual (user only), writes | Record a divergence in the ledger (rule ID, why, revisit trigger); creates the adoption ADR from a template if absent |
+| [`north-star-diverge`](skills/north-star-diverge/SKILL.md) | manual (user only), writes | Record a divergence in the ledger (rule ID, why, revisit trigger); creates the ledger page (and adoption ADR) from templates if absent |
 
 Roadmap (not built yet): `north-star-adopt` (bootstrap the mapping + lint configs + ledger in
 one pass) and `north-star-migrate` (audit → phased plan → execute with gates green between
@@ -108,12 +108,15 @@ it as the number falls.
 
 ## How to adopt
 
-1. Install the skills; add a **mapping** to your repo's CLAUDE.md/AGENTS.md or an adoption
-   ADR: real root package / app path, real context/feature names, your gate commands.
+1. Install the skills; record the adoption in an ADR and the **mapping** in
+   `docs/architecture/north-star.md`: real root package / app path, real context/feature
+   names, your gate commands. The ADR holds the decision and stays unedited once accepted;
+   the page changes as the code moves.
 2. Drop in the enforcement configs and wire them into CI.
 3. Run `north-star-audit`. Triage its report: fix the drift; for the deliberate departures,
-   record ledger entries (template:
-   [`skills/north-star-diverge/references/adoption-adr.md`](skills/north-star-diverge/references/adoption-adr.md)).
+   record ledger entries in the same page (templates:
+   [`north-star-page.md`](skills/north-star-diverge/references/north-star-page.md),
+   [`adoption-adr.md`](skills/north-star-diverge/references/adoption-adr.md)).
 4. From then on: guardrails apply the rules as you work, `north-star-review` checks each
    branch, `north-star-diverge` keeps the ledger honest.
 

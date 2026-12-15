@@ -19,8 +19,9 @@ nothing.
    A monorepo can be both — audit each stack it has, skip the rest.
 2. **Load the rubric(s)** from this skill's `references/` — `backend-rubric.md` and/or
    `frontend-rubric.md`. Work through every rule; don't sample rules, sample files.
-3. **Find the repo's mapping first**: an adoption ADR, or a north-star section in
-   CLAUDE.md/AGENTS.md, and especially its **divergence ledger**. A departure already in the
+3. **Find the repo's mapping first**: `docs/architecture/north-star.md` (in an older repo, an
+   adoption ADR or a north-star section in CLAUDE.md/AGENTS.md), and especially its
+   **divergence ledger**. A departure already in the
    ledger is a decision — report it under "recorded divergences (respected)", not as a finding.
 4. **Audit.** For each rule, run the rubric's checks (grep/read — never execute the repo's
    code beyond read-only lint commands if configured). Record findings as:
